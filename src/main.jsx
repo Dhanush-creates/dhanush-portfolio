@@ -7,8 +7,6 @@ import {
   useReducedMotion,
 } from "motion/react";
 import {
-  Moon,
-  Sun,
   Menu,
   X,
   ArrowUpRight,
@@ -60,8 +58,7 @@ const names = {
 };
 const urlFor = (type, i) => "#/" + type + "/" + i;
 function Header({ profile }) {
-  const [dark, D] = useState(document.documentElement.dataset.theme === "dark"),
-    [open, O] = useState(false);
+  const [open, O] = useState(false);
   useEffect(() => {
     if (!open) return;
     const close = (e) => {
@@ -97,18 +94,6 @@ function Header({ profile }) {
           ))}
         </nav>
         <div className="row">
-          <button
-            className="round"
-            aria-label={"Use " + (dark ? "light" : "dark") + " theme"}
-            onClick={() => {
-              document.documentElement.dataset.theme = localStorage.theme = dark
-                ? "light"
-                : "dark";
-              D(!dark);
-            }}
-          >
-            {dark ? <Sun /> : <Moon />}
-          </button>
           <a className="btn small" href="#contact" onClick={() => O(false)}>
             Let’s talk <ArrowUpRight />
           </a>
@@ -215,7 +200,10 @@ function Portrait({ p }) {
 function Calendar() {
   const [cal, set] = useState(null);
   useEffect(() => {
-    if (location.protocol !== "file:" && !location.hostname.endsWith(".github.io"))
+    if (
+      location.protocol !== "file:" &&
+      !location.hostname.endsWith(".github.io")
+    )
       fetch("./api/contributions")
         .then((r) =>
           r.ok && r.headers.get("content-type")?.includes("application/json")

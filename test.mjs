@@ -11,6 +11,9 @@ try {
   await p.route("https://api.github.com/**", (r) => r.abort());
   p.setDefaultTimeout(4000);
   const root = "http://localhost:4173/";
+  await p.addInitScript(() => {
+    localStorage.theme = "light";
+  });
   await p.goto(root);
   await p.waitForSelector("h1");
   await p.evaluate(() => document.fonts.ready);
@@ -26,7 +29,12 @@ try {
         await p.evaluate(() => document.body.scrollWidth <= innerWidth),
         "overflow " + width,
       );
-      await p.locator("header .round").first().click();
+      await p.emulateMedia({ colorScheme: i ? "light" : "dark" });
+      assert.equal(
+        await p.evaluate(() => getComputedStyle(document.body).backgroundColor),
+        "rgb(10, 17, 33)",
+      );
+      assert.equal(await p.locator("header [aria-label*=theme]").count(), 0);
     }
   }
   await p.locator(".deck").click();
@@ -139,7 +147,7 @@ try {
   );
   assert.equal(errors.length, 0);
   console.log(
-    "Passed public routes, responsive themes, filters, portrait, patent PDF, admin gate",
+    "Passed public routes, fixed dark theme, filters, portrait, patent PDF, admin gate",
   );
 } finally {
   await browser.close();

@@ -1,22 +1,9 @@
 :root {
-  --bg: #f8f9fc;
-  --ink: #121d36;
-  --muted: #506079;
-  --line: #dce2ee;
-  --blue: #2955e9;
-  --panel: white;
-  --tint: #e9efff;
-  --hero: #edf2ff;
-  --green: #147355;
-  --shade: 0 16px 45px #273d760d;
   --display: "Space Grotesk Variable", Arial, sans-serif;
   font:
     16px/1.65 "Manrope Variable",
     sans-serif;
-  color-scheme: light;
   scroll-behavior: smooth;
-}
-:root[data-theme="dark"] {
   --bg: #0a1121;
   --panel: #101c32;
   --ink: #f2f6ff;
