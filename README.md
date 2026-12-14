@@ -33,3 +33,7 @@ The intentionally omitted items include phone and WhatsApp, school scores, unpub
 
 Import just this directory to Vercel as a Vite project, with npm run build and dist as output. Add environment values in project settings. Check Google redirects after assigning the final URL. Only the two server functions use the Vercel runtime. Netlify and GitHub Pages can serve dist with relative assets and hash navigation, without the country and contribution functions. Never upload .env.local, private documents or node_modules. The offline preview is separate from dist. No external accounts or deployments are provisioned by this repository.
 
+
+## GitHub Pages
+
+[Live site](https://dhanush-creates.github.io/dhanush-portfolio/) uses the compiled docs directory on main. After source changes, run `npm run pages`, commit the updated docs directory alongside your source changes, and push to main. GitHub Pages publishes that build. Only include public frontend configuration. Country analytics and the server-side GitHub calendar require a separate server host.

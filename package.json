@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "offline": "vite build --mode localfile",
-    "test:db": "node test-db.mjs"
+    "test:db": "node test-db.mjs",
+    "pages": "vite build --outDir docs --base=/dhanush-portfolio/"
   },
   "keywords": [],
   "author": "",

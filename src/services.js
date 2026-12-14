@@ -61,7 +61,8 @@ export async function visits() {
     track("daily visitor");
   }
   try {
-    let r = await fetch("./api/country");
+    if (location.hostname.endsWith('.github.io')) return;
+    let r = await fetch('./api/country');
     if (r.ok) {
       let v = await r.json();
       if (v.country) track("country", v.country);

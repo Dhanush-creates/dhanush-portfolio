@@ -215,7 +215,7 @@ function Portrait({ p }) {
 function Calendar() {
   const [cal, set] = useState(null);
   useEffect(() => {
-    if (location.protocol !== "file:")
+    if (location.protocol !== "file:" && !location.hostname.endsWith(".github.io"))
       fetch("./api/contributions")
         .then((r) =>
           r.ok && r.headers.get("content-type")?.includes("application/json")
